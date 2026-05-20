@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="32dp"
+    android:background="@drawable/dialog_bg"
+    android:gravity="center">
+
+    <ImageView
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@android:drawable/ic_dialog_alert"
+        app:tint="#1A6880"
+        android:contentDescription="Sad face"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Quit Game?"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#1A6880"
+        android:layout_marginTop="12dp"
+        android:gravity="center"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Are you sure you want to return to the home screen? Your current progress will be lost."
+        android:textSize="14sp"
+        android:textColor="#757575"
+        android:gravity="center"
+        android:layout_marginTop="8dp"/>
+
+    <!-- AUTOSAVE BADGE -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="8dp">
+
+        <ImageView
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:src="@android:drawable/ic_lock_lock"
+            app:tint="#9E9E9E"
+            android:contentDescription="Lock icon"/>
+
+        <TextView
+            android:id="@+id/tv_autosave_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="AUTOSAVE IS DISABLED"
+            android:textSize="11sp"
+            android:textColor="#9E9E9E"
+            android:layout_marginStart="4dp"/>
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_stay"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="24dp"
+        android:text="Stay &amp; Play"
+        android:textColor="#FFFFFF"
+        app:backgroundTint="#81D4FA"
+        app:cornerRadius="26dp"
+        android:textSize="18sp"
+        android:textStyle="bold"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_quit"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="8dp"
+        android:text="Quit to Home"
+        android:textColor="#424242"
+        app:strokeColor="#BDBDBD"
+        app:cornerRadius="26dp"
+        android:textSize="16sp"/>
+
+</LinearLayout>

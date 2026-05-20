@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="#FFFFFF">
+
+    <!-- Top icons row -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="4dp">
+
+        <ImageButton
+            android:id="@+id/btn_settings"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_centerVertical="true"
+            android:layout_alignParentEnd="true"
+            android:src="@drawable/ic_settings"
+            android:background="@android:color/transparent"
+            android:padding="10dp"
+            android:contentDescription="Settings"/>
+
+    </RelativeLayout>
+
+    <!-- Flexible spacer pushes title+buttons toward center -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+    <!-- ── Title wordmark with icon decorations ──────────────────────── -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- ROW: icon-M-E-M-E-m-o-r-y -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <!-- LEFT ICON beside first "M" -->
+            <ImageView
+                android:id="@+id/iv_title_icon_left"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/ic_mememory_icon"
+                android:scaleType="fitCenter"
+                android:layout_marginEnd="-4dp"
+                android:rotation="-10"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MEMEmory"
+                android:textSize="44sp"
+                android:textStyle="bold"
+                android:textColor="#1A6880"
+                android:fontFamily="sans-serif-black"/>
+
+        </LinearLayout>
+
+        <!-- LINE 2: "Game" with icon beside "e" -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="-4dp"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Game"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="#1A6880"
+                android:fontFamily="sans-serif-black"/>
+
+            <ImageView
+                android:id="@+id/iv_title_icon_right"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@drawable/ic_mememory_icon"
+                android:scaleType="fitCenter"
+                android:layout_marginStart="2dp"
+                android:rotation="10"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- 48dp gap between title and buttons -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="48dp"/>
+
+    <!-- Stats chips -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginBottom="28dp">
+
+        <TextView
+            android:id="@+id/tv_level"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Level 1"
+            android:background="@drawable/chip_bg"
+            android:textColor="#1E889E"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:paddingVertical="6dp"
+            android:paddingHorizontal="16dp"
+            android:layout_marginEnd="10dp"/>
+
+        <TextView
+            android:id="@+id/tv_memes_found"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 Memes Found"
+            android:background="@drawable/chip_bg"
+            android:textColor="#1E889E"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:paddingVertical="6dp"
+            android:paddingHorizontal="16dp"/>
+
+    </LinearLayout>
+
+    <!-- Play button -->
+    <Button
+        android:id="@+id/btn_play"
+        android:layout_width="280dp"
+        android:layout_height="56dp"
+        android:text="▶  Play"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/play_btn_bg"
+        android:layout_marginBottom="14dp"/>
+
+    <!-- Levels button -->
+    <Button
+        android:id="@+id/btn_levels"
+        android:layout_width="280dp"
+        android:layout_height="56dp"
+        android:text="Levels"
+        android:textSize="18sp"
+        android:textColor="#444444"
+        android:background="@drawable/continue_btn_bg"
+        android:drawableStart="@drawable/ic_levels"
+        android:drawablePadding="10dp"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Bottom flexible spacer -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+</LinearLayout>

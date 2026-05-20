@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <!-- Card Back Side -->
+    <FrameLayout
+        android:id="@+id/card_back_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/card_back">
+
+        <TextView
+            android:id="@+id/tv_star"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="★"
+            android:textSize="26sp"
+            android:textColor="#FFD700"
+            android:textStyle="bold"/>
+    </FrameLayout>
+
+    <!-- Card Front Side (person photo - shown when flipped) -->
+    <FrameLayout
+        android:id="@+id/card_front_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/card_front_bg"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/img_card_front"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"/>
+    </FrameLayout>
+
+</FrameLayout>

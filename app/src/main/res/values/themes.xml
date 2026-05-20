@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.MememoryGame" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    </style>
+
+    <style name="Theme.MememoryGame" parent="Base.Theme.MememoryGame" />
+
+    <style name="RoundedImageView">
+        <item name="cornerSize">20dp</item>
+    </style>
+</resources>

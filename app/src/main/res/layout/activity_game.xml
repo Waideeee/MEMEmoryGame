@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- ── Game content ──────────────────────────────────────────────── -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#1A1A2E"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingHorizontal="8dp"
+            android:paddingBottom="24dp">
+
+            <!-- Top bar: back button (bigger) + title -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:layout_marginTop="4dp">
+
+                <ImageButton
+                    android:id="@+id/btn_home"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginStart="4dp"
+                    android:src="@drawable/ic_back"
+                    android:scaleType="center"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="8dp"
+                    android:contentDescription="Back"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:text="MEMEmory"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFD700"/>
+
+            </RelativeLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Match all the Faces."
+                android:textSize="13sp"
+                android:textColor="#AAAAAA"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Stats bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:background="#16213E"
+                android:padding="14dp"
+                android:layout_marginBottom="20dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="MATCHES"
+                        android:textSize="11sp"
+                        android:letterSpacing="0.1"
+                        android:textColor="#AAAAAA"/>
+
+                    <TextView
+                        android:id="@+id/tv_matches"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 / 8"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="#4CAF50"/>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="44dp"
+                    android:background="#444444"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="MOVES"
+                        android:textSize="11sp"
+                        android:letterSpacing="0.1"
+                        android:textColor="#AAAAAA"/>
+
+                    <TextView
+                        android:id="@+id/tv_moves"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF6B35"/>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="44dp"
+                    android:background="#444444"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TIME"
+                        android:textSize="11sp"
+                        android:letterSpacing="0.1"
+                        android:textColor="#AAAAAA"/>
+
+                    <TextView
+                        android:id="@+id/tv_timer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="00:00"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:textColor="#81D4FA"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Difficulty chip -->
+            <TextView
+                android:id="@+id/tv_difficulty_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Easy"
+                android:textSize="12sp"
+                android:textColor="#AAAAAA"
+                android:background="@drawable/chip_bg"
+                android:paddingVertical="3dp"
+                android:paddingHorizontal="10dp"
+                android:layout_marginBottom="12dp"/>
+
+            <GridLayout
+                android:id="@+id/grid_cards"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:columnCount="4"
+                android:layout_marginBottom="24dp"/>
+
+            <Button
+                android:id="@+id/btn_restart"
+                android:layout_width="200dp"
+                android:layout_height="52dp"
+                android:text="RESTART"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#6A0DAD"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ── Center match reveal overlay ───────────────────────────────── -->
+    <FrameLayout
+        android:id="@+id/match_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#BB000000"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/iv_center_reveal"
+            android:layout_width="260dp"
+            android:layout_height="260dp"
+            android:layout_gravity="center"
+            android:scaleType="centerCrop"
+            android:background="@drawable/card_front_bg"
+            android:clipToOutline="true"
+            android:elevation="12dp"/>
+    </FrameLayout>
+
+    <!-- ── Flashbang overlay (wrong match) ───────────────────────────── -->
+    <FrameLayout
+        android:id="@+id/flashbang_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#FFFFFFFF"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/iv_flashbang_reaction"
+            android:layout_width="240dp"
+            android:layout_height="240dp"
+            android:layout_gravity="center"
+            android:scaleType="centerCrop"
+            android:background="@drawable/card_front_bg"
+            android:clipToOutline="true"
+            android:elevation="12dp"/>
+    </FrameLayout>
+
+    <!-- Hint Button -->
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp">
+
+        <!-- Main hint button -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/btn_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_lightbulb"
+            app:backgroundTint="#FFB6C1"
+            app:tint="#FFFFFF"
+            app:fabSize="normal"
+            android:contentDescription="Hint"/>
+
+        <!-- Badge: top-right corner of the FAB -->
+        <TextView
+            android:id="@+id/tv_hint_count"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="top|end"
+            android:translationX="6dp"
+            android:translationY="-6dp"
+            android:elevation="12dp"
+            android:text="5"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            android:background="@drawable/hint_badge_bg"/>
+
+    </FrameLayout>
+
+</FrameLayout>
